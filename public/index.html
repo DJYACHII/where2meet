@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Compare travel times and find a meeting place that works for everyone.">
+  <title>Where2Meet · Plan a meetup</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/family.css">
+  <link rel="preconnect" href="https://webapi.amap.com">
+  <link rel="modulepreload" href="/map.js">
+  <link rel="modulepreload" href="/i18n.js">
+  <link rel="modulepreload" href="/avatars.js">
+  <link rel="modulepreload" href="/pins.js">
+  <link rel="modulepreload" href="/events.js">
+  <link rel="modulepreload" href="/limits.js">
+  <link rel="modulepreload" href="/trip.js">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Where2Meet home"><span class="brand-symbol"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 28s10-8.6 10-16A10 10 0 0 0 6 12c0 7.4 10 16 10 16Z" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="12" r="3.8" fill="currentColor"/></svg></span><span>Where2Meet<span class="brand-dot">.</span></span></a>
+    <div class="header-actions"><button id="friends-button" class="icon-button friends-button" type="button" aria-label="Friends" title="Friends"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.8c1.8.8 3 2.5 3 5.2"/></svg><i class="friends-dot" id="friends-dot" hidden></i></button><button id="trust-button" class="icon-button info-button" type="button" aria-label="How Where2Meet decides" title="How Where2Meet decides">ⓘ</button><button class="icon-button settings-button" id="setup-button" aria-label="Service settings" title="Service settings" hidden>Settings</button><select id="language" aria-label="Language / 语言"><option value="en">English</option><option value="zh-CN">简体中文</option></select></div>
+  </header>
+  <main class="workspace">
+    <aside id="plan-section" class="planner" aria-label="Meeting plan">
+      <section class="friends-section"><div class="section-heading"><h2>Who is coming <span id="people-count" class="count">2</span></h2><span class="friend-actions"><button id="add-person" class="chip-button">+ Add</button><div id="add-menu" class="add-menu" hidden></div></span></div><button id="invite-button" class="chip-button" hidden>Invite</button><div id="room-bar" class="room-bar" hidden></div><div id="people-list"></div></section>
+      <section class="wish-section"><div class="section-heading"><h2>What do you feel like?</h2></div>
+        <div class="quick-picks" aria-label="Quick picks"><div class="pick-row"><span class="pick-label">Eat &amp; drink</span><button type="button" class="pick" data-pick="火锅">Hotpot</button><button type="button" class="pick" data-pick="日料">Japanese</button><button type="button" class="pick" data-pick="韩餐">Korean</button><button type="button" class="pick" data-pick="意大利菜">Italian</button><button type="button" class="pick" data-pick="川菜">Sichuan</button><button type="button" class="pick" data-pick="烧烤">BBQ</button><button type="button" class="pick" data-pick="咖啡">Coffee</button><button type="button" class="pick" data-pick="奶茶">Milk tea</button><button type="button" class="pick" data-pick="甜品">Dessert</button></div><div class="pick-row"><span class="pick-label">Do something</span><button type="button" class="pick" data-pick="KTV">KTV</button><button type="button" class="pick" data-pick="酒吧">Bar</button><button type="button" class="pick" data-pick="电影院">Cinema</button><button type="button" class="pick" data-pick="保龄球">Bowling</button><button type="button" class="pick" data-pick="台球">Billiards</button><button type="button" class="pick" data-pick="桌游">Board games</button><button type="button" class="pick" data-pick="密室逃脱">Escape room</button><button type="button" class="pick" data-pick="公园">Park</button><button type="button" class="pick" data-pick="博物馆">Museum</button><button type="button" class="pick" data-pick="洗浴按摩">Spa</button></div></div>
+        <label class="big-field"><span class="visually-hidden">Food or activity</span><input id="cuisine" maxlength="80" placeholder="Any food or activity"></label>
+        <div class="wish-row"><textarea id="wish" rows="1" maxlength="1000" aria-label="Describe it in words" placeholder="Or describe it in words"></textarea><button id="parse-button" class="parse-button" type="button" aria-label="Fill the form with AI">AI</button></div>
+        <p id="ai-status" class="microcopy"></p><button id="example-button" class="text-button" type="button" hidden>Try the hotpot example</button>
+      </section>
+      <section class="preferences"><div class="field-grid three"><label>Budget per person<div class="input-unit"><input id="budget" type="number" inputmode="numeric" min="1" max="10000" placeholder="No limit"><span>¥</span></div></label><label>Default travel limit<div class="input-unit"><input id="max-minutes" type="number" inputmode="numeric" min="1" max="240" placeholder="No limit"><span>min</span></div></label><label>Search radius<select id="radius"><option value="auto" selected>Automatic (best)</option><option value="500">500 m</option><option value="1000">1 km</option><option value="1500">1.5 km</option><option value="3000">3 km</option></select></label></div>
+      <details class="more-options"><summary>More options</summary><div class="field-grid"><label>Date<input id="date" type="date"></label><label>Time in Beijing<input id="time" type="time"></label></div><p class="microcopy">Transit requests include the departure time. Future estimates are unverified.</p><div class="field-grid"><label>Search area<select id="area-mode"><option value="group">Around the group</option><option value="manual">Around one point</option></select></label><label>Places to compare<select id="candidate-limit"><option value="1">Up to 1</option><option value="3">Up to 3</option><option value="6" selected>Up to 6</option></select></label></div><div id="manual-center" hidden><p class="microcopy">Enter Gaode coordinates in Shanghai.</p><div class="field-grid"><label>Longitude<input id="center-lng" type="number" step="0.000001" value="121.446533"></label><label>Latitude<input id="center-lat" type="number" step="0.000001" value="31.223231"></label></div></div></details></section>
+      <div class="planner-bottom"><button id="plan-button" class="primary-button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Find a meeting place</span></button><p id="call-estimate" class="microcopy centered"></p></div>
+    </aside>
+    <section id="map-section" class="map-panel" aria-label="Meeting map">
+      <div class="map-title"><span class="map-label"><span aria-hidden="true">⌖</span> Shanghai</span><span id="map-status" class="map-mode">Schematic map</span></div>
+      <div class="friend-bar" id="friend-bar" aria-label="Friends"></div>
+      <div id="map" class="map-canvas"></div>
+      <div class="friend-card" id="friend-card" hidden></div>
+      <div class="invite-banner" id="invite-banner" hidden></div>
+      <div id="map-message" class="map-message" hidden></div>
+      <div class="map-tools"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="map-fit" aria-label="Show all points" title="Show all points"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+      <div class="map-bottom"><div class="map-legend" id="map-legend"></div><div class="demo-disclosure" id="map-disclosure"><span aria-hidden="true">◇</span> Sample places and times. For demonstration only.</div></div>
+      <div class="map-tip" id="map-tip"><span aria-hidden="true"></span> Select a friend, then tap their starting point on the map.</div>
+    </section>
+    <section id="places-section" class="results-panel" aria-label="Recommendations">
+      <div class="results-heading"><div class="results-title"><h2>Places to meet<span class="brand-dot">.</span></h2><button id="goto-map" class="chip-button only-phone" type="button">Map</button></div><p id="results-summary">Compare the group's routes.</p><button id="trust-strip" class="trust-strip" type="button" hidden></button><button id="live-invite" class="live-invite" type="button" hidden>Try it with live Gaode data</button><button id="reach-button" class="reach-button" type="button" hidden>Where can everyone reach?</button><p id="reach-note" class="reach-note" hidden></p></div>
+      <div class="ranking-switch" role="group" aria-label="Ranking preference"><button id="objective-fair" class="active" aria-pressed="true">Balance travel times</button><button id="objective-total" aria-pressed="false">Minimize total time</button></div>
+      <div id="state-banner" role="status" class="state-banner" hidden></div>
+      <button class="secondary-button" id="changes-button" aria-expanded="false" aria-controls="changes-panel" disabled>What can we change?</button>
+      <section id="changes-panel" aria-live="polite" hidden></section>
+      <div id="results" aria-live="polite"></div>
+      <details class="evidence"><summary>How the ranking works</summary><div id="evidence-content"></div></details>
+
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="person-dialog"><form id="person-form"><div class="dialog-heading"><div><div class="eyebrow">STARTING POINT</div><h2>Where are you starting from?</h2></div><button type="button" class="close-button" data-close="person-dialog" aria-label="Close">×</button></div><label>Name<input id="person-name" required maxlength="30"></label><div class="field-grid"><label>Longitude<input id="person-lng" type="number" step="0.000001" min="-180" max="180" required></label><label>Latitude<input id="person-lat" type="number" step="0.000001" min="-90" max="90" required></label></div><p class="microcopy">Use Gaode coordinates (GCJ-02), or choose a starting point on the map.</p><button class="primary-button" type="submit">Save starting point</button></form></dialog>
+  <dialog id="setup-dialog"><div class="dialog-heading"><div><div class="eyebrow">SERVICES</div><h2>Connected services</h2></div><button class="close-button" data-close="setup-dialog" aria-label="Close">×</button></div><p>The server manages access to these services.</p><ol class="setup-list"><li><strong>Interactive map</strong><span>The JS API loads the map. Its security code stays on the server.</span></li><li><strong>Places and routes</strong><span>Gaode Web Service supplies places and routes within the call budget.</span></li><li><strong>AI preferences</strong><span>Qwen is optional. Manual entry is always available.</span></li></ol><div id="setup-status" class="setup-status"></div><p class="microcopy">Configure keys on the server using the project README.</p><button class="secondary-button" id="refresh-config">Refresh status</button></dialog>
+  <dialog id="ai-dialog"><div class="dialog-heading"><div><div class="eyebrow">AI PREFERENCES</div><h2>Does this look right?</h2></div><button class="close-button" data-close="ai-dialog" aria-label="Close">×</button></div><p>Review and edit the preferences before applying.</p>
+<form id="ai-review"><div class="field-grid">
+<label>Food or activity<input id="ai-cuisine" maxlength="80"></label><label>CNY per person<input id="ai-budget" type="number" min="1" max="10000"></label>
+<label>Default travel limit (min)<input id="ai-maxMinutes" type="number" min="1" max="240"></label>
+<label>Departure date<input id="ai-date" type="date"></label><label>Beijing time<input id="ai-time" type="time"></label>
+</div></form><button class="primary-button" id="apply-ai">Apply preferences</button></dialog>
+  <dialog id="booking-dialog"><div class="dialog-heading"><div><div class="eyebrow">RESERVATION DRAFT</div><h2>Request a table</h2></div><button class="close-button" data-close="booking-dialog" aria-label="Close">×</button></div><p class="booking-disclaimer">This is a draft. The restaurant must confirm availability.</p><label>Meeting date<input id="booking-date" type="date" required></label><label>Meeting time in Beijing<input id="booking-time" type="time" required></label><label>Message in Chinese<textarea id="booking-text" rows="5"></textarea></label><div class="dialog-actions"><button class="primary-button" id="copy-booking">Copy draft</button><button class="secondary-button" data-close="booking-dialog">Close</button></div><p id="booking-contact" class="microcopy"></p></dialog>
+  <dialog id="trust-dialog" class="trust-dialog"><div class="dialog-heading"><div><div class="eyebrow">HOW WE DECIDE</div><h2>Trustworthy spatial intelligence</h2></div><button class="close-button" data-close="trust-dialog" aria-label="Close">×</button></div>
+    <ol class="trust-steps">
+      <li><span class="trust-num">1</span><div><b>Gaode data</b><p>Restaurants come from Gaode places search. Every friend's time comes from a Gaode route for the chosen departure time.</p></div></li>
+      <li><span class="trust-num">2</span><div><b>A rule you can check</b><p>We pick the place where the longest trip is shortest; when the minutes are equal, the better-rated place goes first. A place that closes soon after you arrive counts as 15 minutes farther. The numbers are on every card.</p></div></li>
+      <li><span class="trust-num">3</span><div><b>AI explains; numbers are checked</b><p>Qwen turns the computed facts into a short explanation. If it writes a number that is not in the facts, we show a fixed template instead.</p></div></li>
+      <li><span class="trust-num">4</span><div><b>The group decides</b><p>Friends vote in a shared room. Unknowns such as free tables, holiday hours and last trains are shown as unknown, never guessed.</p></div></li>
+    </ol>
+    <div class="trust-proof"><b>Tested on 12 real Shanghai groups with live Gaode routes</b><p>Average longest trip: Where2Meet 51.4 min · straight-line midpoint 55.3 min · lowest total time 57.3 min.</p><small>Small sample; the midpoint method chooses from a different set of places.</small></div>
+  </dialog>
+  <dialog id="poster-dialog" class="poster-dialog"><div class="dialog-heading"><div><div class="eyebrow">SHARE</div><h2>Share card</h2></div><button class="close-button" data-close="poster-dialog" aria-label="Close">×</button></div><p class="dialog-note">Save the picture and send it to your WeChat group.</p><img id="poster-image" alt="Meetup poster"><div class="dialog-actions"><button class="secondary-button" id="copy-poster">Copy image</button><a class="primary-button" id="download-poster" download="where2meet-poster.png">Download PNG</a></div></dialog>
+  <dialog id="friends-dialog" class="friends-dialog"></dialog>
+  <dialog id="share-dialog"><div class="dialog-heading"><div><div class="eyebrow">GROUP ROOM</div><h2>Invite your friends</h2></div><button class="close-button" data-close="share-dialog" aria-label="Close">×</button></div><p>Each friend opens the link, sets their own starting point and votes. The room closes after 24 hours.</p><label>Room link<input id="share-link" readonly></label><div class="dialog-actions"><button class="primary-button" id="copy-share">Copy link</button><button class="secondary-button" data-close="share-dialog">Close</button></div><p class="microcopy" id="share-note">Friends on other devices can open the link once Where2Meet is online. Right now it runs only on this computer.</p></dialog>
+  <dialog id="join-dialog"><div class="dialog-heading"><div><div class="eyebrow">GROUP ROOM</div><h2>Who are you?</h2></div></div><p>Choose your name or join as a new friend. You and the organizer can edit your starting point.</p><div id="join-claims" class="join-claims"></div><form id="join-form"><div class="field-grid"><label>Your name<input id="join-name" maxlength="30"></label><label>Travel mode<select id="join-mode"><option value="transit">Transit</option><option value="walking">Walk</option><option value="bicycling">Bike</option><option value="driving">Drive</option></select></label></div><button class="primary-button" type="submit">Join as someone new</button></form><p class="microcopy" id="join-error"></p></dialog>
+  <noscript>Enable JavaScript to use Where2Meet.</noscript>
+</body>
+</html>

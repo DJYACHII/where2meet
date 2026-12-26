@@ -1,0 +1,22 @@
+{
+  "_note": "SANITIZED fixture. Structure and field types copied from the real Qianyu isochrone result captured 2026-12-13 (People's Square, walking navigation, 15 min). Identifiers are placeholders and the polygon is SYNTHETIC (12 points instead of the real 368); no provider values are included.",
+  "traceId": "trace-placeholder-000000000000",
+  "code": 0,
+  "message": "success",
+  "data": {
+    "taskId": "task-placeholder",
+    "status": 2,
+    "statusName": "任务完成",
+    "phase": "COMPLETED",
+    "result": {
+      "polygon": "121.48139999999999,31.23200000000000;121.48123538290724,31.23506000000000;121.47900000000000,31.23788897274573;121.47499999999999,31.23778000000000;121.47120000000000,31.23759452410845;121.46945743741577,31.23472000000000;121.46780000000000,31.23200000000000;121.46807179676972,31.22860000000000;121.47160000000000,31.22699437316613;121.47499999999999,31.22554000000000;121.47820000000000,31.22728882180341;121.48123538290724,31.22894000000000;121.48139999999999,31.23200000000000",
+      "polygonFormat": "lnglat_semicolon",
+      "location": "121.475,31.232",
+      "travelTimeMinutes": 15,
+      "transportModeCode": 2,
+      "calculateMethod": 2,
+      "smooth": false,
+      "excludeWater": false
+    }
+  }
+}

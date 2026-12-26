@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { readFileSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createApp } from '../server/index.ts';
+import { demoParticipants } from '../server/demo.ts';
+import { answerRequest, friendsView, registerFriend, requestFriend, resetFriendsForTests } from '../server/friends.ts';
+import { openRooms, resetRoomsForTests } from '../server/rooms.ts';
+
+test('friend numbers: ask, accept, decline, cross-ask, wrong numbers and the hourly cap', () => {
+  resetFriendsForTests();
+  const a = registerFriend({ name: 'Arthur' }), b = registerFriend({ name: 'Lin' }), c = registerFriend({ name: 'Masha' });
+  assert.match(a.me.number, /^[1-9]\d{5}$/); assert.notEqual(a.me.number, b.me.number);
+  const asked = requestFriend(a.me.id, a.token, { number: `${b.me.number.slice(0, 3)} ${b.me.number.slice(3)}` });
+  assert.equal(asked.result, 'sent'); assert.equal(asked.friends.length, 0, 'nobody is connected before they accept');
+  assert.ok(!JSON.stringify(asked).includes('Lin'), 'a number never reveals who owns it');
+  assert.equal(friendsView(b.me.id, b.token).requests[0].name, 'Arthur');
+  assert.throws(() => answerRequest(c.me.id, c.token, { id: a.me.id, accept: true }), /gone/);
+  assert.equal(answerRequest(b.me.id, b.token, { id: a.me.id, accept: true }).friends[0].name, 'Arthur');
+  assert.equal(friendsView(a.me.id, a.token).friends[0].name, 'Lin');
+  requestFriend(c.me.id, c.token, { number: a.me.number });
+  const no = answerRequest(a.me.id, a.token, { id: c.me.id, accept: false });
+  assert.equal(no.requests.length, 0); assert.equal(no.friends.length, 1);
+  requestFriend(c.me.id, c.token, { number: b.me.number });
+  assert.equal(requestFriend(b.me.id, b.token, { number: c.me.number }).result, 'connected');
+  assert.throws(() => requestFriend(a.me.id, a.token, { number: a.me.number }), /own/);
+  for (let i = 0; i < 18; i++) assert.throws(() => requestFriend(a.me.id, a.token, { number: '000000' }), /No one/);
+  assert.throws(() => requestFriend(a.me.id, a.token, { number: '000000' }), /hour/);
+});
+
+test('group chat: members write, AI proposes one search, chat stays off the disk and keeps the room version', async t => {
+  resetRoomsForTests(); const dir = mkdtempSync(join(tmpdir(), 'w2m-')); const file = join(dir, 'rooms.json'); openRooms(file);
+  const env = { ...process.env }; Object.assign(process.env, { ENABLE_LIVE_APIS: 'false', ENABLE_AI: 'true', DASHSCOPE_API_KEY: 'test', QWEN_MODEL: 'test', QWEN_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1' });
+  let sent = '', answer: unknown = { cuisine: '韩餐', budget: 100, maxMinutes: null, date: '', time: '', reason: 'Lin wants Korean and Masha wants to stay under 100.' };
+  const fake = (async (_url: string, init: RequestInit) => { sent = String(init.body); return new Response(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(answer) } }] }), { headers: { 'Content-Type': 'application/json' } }); }) as unknown as typeof fetch;
+  const server = createApp(fake); server.listen(0, '127.0.0.1'); await once(server, 'listening');
+  const base = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+  t.after(() => { process.env = env; resetRoomsForTests(); server.closeAllConnections(); server.close(); });
+  const call = async (path: string, body: unknown, token?: string) => { const r = await fetch(base + path, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token ? { 'X-Room-Token': token } : {}) }, body: JSON.stringify(body) }); return { status: r.status, data: await r.json() }; };
+  const { data: { room, token } } = await call('/api/rooms', { people: demoParticipants });
+  const lin = (await call(`/api/rooms/${room.id}/join`, { claim: 'p2' })).data;
+  const etag = (await fetch(`${base}/api/rooms/${room.id}`)).headers.get('etag')!;
+  assert.equal((await call(`/api/rooms/${room.id}/say`, { text: 'hi' })).status, 401);
+  assert.equal((await call(`/api/rooms/${room.id}/ai`, {}, token)).data.code, 'CHAT_EMPTY');
+  const said = await call(`/api/rooms/${room.id}/say`, { text: 'Korean <b>please</b>' }, lin.token);
+  assert.equal(said.status, 200); assert.equal(said.data.chat[0].person, 'p2'); assert.ok(!said.data.chat[0].text.includes('<'));
+  assert.equal(said.data.version, lin.room.version, 'a message must not invalidate an edit in progress');
+  assert.equal((await fetch(`${base}/api/rooms/${room.id}`, { headers: { 'If-None-Match': etag } })).status, 200, 'pollers see the new message');
+  const ai = await call(`/api/rooms/${room.id}/ai`, { lang: 'en' }, token);
+  assert.equal(ai.status, 200); const last = ai.data.chat.at(-1);
+  assert.equal(last.person, null); assert.equal(last.suggest.cuisine, '韩餐'); assert.equal(last.suggest.budget, 100);
+  assert.ok(sent.includes('Korean')); assert.equal((await call(`/api/rooms/${room.id}/ai`, {}, token)).data.code, 'AI_BUSY');
+  assert.ok(!readFileSync(file, 'utf8').includes('Korean'), 'chat is never written to disk');
+  // Someone without a starting point blocks the search instead of being placed somewhere invented.
+  const people = ai.data.people.map((p: { id: string }) => p.id === 'p2' ? { ...p, unset: true } : p);
+  await fetch(`${base}/api/rooms/${room.id}/people`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Room-Token': token }, body: JSON.stringify({ people, version: ai.data.version }) });
+  const blocked = await call(`/api/rooms/${room.id}/plan`, { provider: 'demo', objective: 'fair', constraints: { cuisine: '', budget: null, maxMinutes: null, date: '', time: '' }, center: [121.45, 31.22], radius: 500 }, token);
+  assert.equal(blocked.data.code, 'START_MISSING');
+  answer = { cuisine: 5 };
+});

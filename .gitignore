@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+coverage/
+*.log
+.DS_Store
+private-evidence/
+.meetpoint-usage.json*
+.meetpoint-rooms.json*
+.meetpoint-qianyu.json*
+.meetpoint-qianyu-diagnostic*
+.meetpoint-qianyu-raw/
+.meetpoint-qianyu-jobs/
+.meetpoint-qianyu-study/
+.meetpoint-calls.jsonl*

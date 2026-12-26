@@ -1,0 +1,377 @@
+{
+ "groups": [
+  {
+   "g": 1,
+   "people": [
+    "徐家汇",
+    "陆家嘴",
+    "五角场"
+   ],
+   "cuisine": "火锅",
+   "overlap": "ok",
+   "km2": 42.8,
+   "ours": {
+    "insideAll": true,
+    "longest": 31.4
+   },
+   "minTotal": {
+    "insideAll": true,
+    "longest": 34.9
+   },
+   "midpoint": {
+    "insideAll": true,
+    "longest": 33.3
+   }
+  },
+  {
+   "g": 2,
+   "people": [
+    "莘庄",
+    "人民广场",
+    "张江",
+    "静安寺"
+   ],
+   "cuisine": "火锅",
+   "overlap": "empty",
+   "km2": 0,
+   "ours": {
+    "insideAll": false,
+    "longest": 47.3
+   },
+   "minTotal": {
+    "insideAll": false,
+    "longest": 47.3
+   },
+   "midpoint": {
+    "insideAll": false,
+    "longest": 52.9
+   }
+  },
+  {
+   "g": 3,
+   "people": [
+    "虹桥火车站",
+    "中山公园",
+    "世纪公园"
+   ],
+   "cuisine": "日料",
+   "overlap": "ok",
+   "km2": 13.2,
+   "ours": {
+    "insideAll": false,
+    "longest": 40
+   },
+   "minTotal": {
+    "insideAll": false,
+    "longest": 41
+   },
+   "midpoint": {
+    "insideAll": false,
+    "longest": 46.7
+   }
+  },
+  {
+   "g": 4,
+   "people": [
+    "七宝",
+    "大宁",
+    "陆家嘴",
+    "漕河泾"
+   ],
+   "cuisine": "火锅",
+   "overlap": "ok",
+   "km2": 20.6,
+   "ours": {
+    "insideAll": false,
+    "longest": 36.6
+   },
+   "minTotal": {
+    "insideAll": false,
+    "longest": 39.1
+   },
+   "midpoint": {
+    "insideAll": false,
+    "longest": 45.3
+   }
+  },
+  {
+   "g": 5,
+   "people": [
+    "闵行交大",
+    "徐家汇",
+    "静安寺"
+   ],
+   "cuisine": "川菜",
+   "overlap": "empty",
+   "km2": 0,
+   "ours": {
+    "insideAll": false,
+    "longest": 58.5
+   },
+   "minTotal": {
+    "insideAll": false,
+    "longest": 58.5
+   },
+   "midpoint": {
+    "insideAll": false,
+    "longest": 61.1
+   }
+  },
+  {
+   "g": 6,
+   "people": [
+    "共康路",
+    "张江",
+    "徐家汇"
+   ],
+   "cuisine": "火锅",
+   "overlap": "empty",
+   "km2": 0,
+   "ours": {
+    "insideAll": false,
+    "longest": 45.3
+   },
+   "minTotal": {
+    "insideAll": false,
+    "longest": 45.3
+   },
+   "midpoint": {
+    "insideAll": false,
+    "longest": 55.2
+   }
+  },
+  {
+   "g": 7,
+   "people": [
+    "松江大学城",
+    "人民广场",
+    "五角场"
+   ],
+   "cuisine": "日料",
+   "overlap": "empty",
+   "km2": 0,
+   "ours": {
+    "insideAll": false,
+    "longest": 63.3
+   },
+   "minTotal": {
+    "insideAll": false,
+    "longest": 63.3
+   },
+   "midpoint": {
+    "insideAll": false,
+    "longest": 69.7
+   }
+  },
+  {
+   "g": 8,
+   "people": [
+    "新天地",
+    "外滩",
+    "静安寺",
+    "中山公园"
+   ],
+   "cuisine": "咖啡",
+   "overlap": "ok",
+   "km2": 54.5,
+   "ours": {
+    "insideAll": true,
+    "longest": 28.6
+   },
+   "minTotal": {
+    "insideAll": true,
+    "longest": 28.6
+   },
+   "midpoint": {
+    "insideAll": true,
+    "longest": 35.3
+   }
+  },
+  {
+   "g": 9,
+   "people": [
+    "金桥",
+    "世纪公园",
+    "陆家嘴",
+    "人民广场"
+   ],
+   "cuisine": "火锅",
+   "overlap": "ok",
+   "km2": 50.7,
+   "ours": {
+    "insideAll": true,
+    "longest": 35.5
+   },
+   "minTotal": {
+    "insideAll": true,
+    "longest": 39
+   },
+   "midpoint": {
+    "insideAll": true,
+    "longest": 40.5
+   }
+  },
+  {
+   "g": 10,
+   "people": [
+    "顾村",
+    "长风公园",
+    "徐家汇",
+    "漕河泾"
+   ],
+   "cuisine": "烧烤",
+   "overlap": "ok",
+   "km2": 9,
+   "ours": {
+    "insideAll": false,
+    "longest": 45.8
+   },
+   "minTotal": {
+    "insideAll": false,
+    "longest": 45.8
+   },
+   "midpoint": {
+    "insideAll": false,
+    "longest": 39
+   }
+  },
+  {
+   "g": 11,
+   "people": [
+    "五角场",
+    "张江",
+    "七宝"
+   ],
+   "cuisine": "川菜",
+   "overlap": "empty",
+   "km2": 0,
+   "ours": {
+    "insideAll": false,
+    "longest": 46.9
+   },
+   "minTotal": {
+    "insideAll": false,
+    "longest": 46.9
+   },
+   "midpoint": {
+    "insideAll": false,
+    "longest": 53.4
+   }
+  },
+  {
+   "g": 12,
+   "people": [
+    "大宁",
+    "新天地",
+    "世纪公园",
+    "漕河泾"
+   ],
+   "cuisine": "日料",
+   "overlap": "ok",
+   "km2": 26.5,
+   "ours": {
+    "insideAll": true,
+    "longest": 30.2
+   },
+   "minTotal": {
+    "insideAll": true,
+    "longest": 30.2
+   },
+   "midpoint": {
+    "insideAll": true,
+    "longest": 41.9
+   }
+  }
+ ],
+ "people": {
+  "bothYes": 28,
+  "bothNo": 8,
+  "zoneOnly": 0,
+  "routeOnly": 6
+ },
+ "mixed": [
+  {
+   "people": [
+    "徐家汇",
+    "陆家嘴",
+    "五角场"
+   ],
+   "mode": "bicycling",
+   "status": "empty",
+   "km2": 0,
+   "each": [
+    37,
+    16,
+    38
+   ]
+  },
+  {
+   "people": [
+    "徐家汇",
+    "陆家嘴",
+    "五角场"
+   ],
+   "mode": "driving",
+   "status": "empty",
+   "km2": 0,
+   "each": [
+    61,
+    150,
+    217
+   ]
+  },
+  {
+   "people": [
+    "虹桥火车站",
+    "中山公园",
+    "世纪公园"
+   ],
+   "mode": "bicycling",
+   "status": "empty",
+   "km2": 0,
+   "each": [
+    17,
+    44,
+    41
+   ]
+  },
+  {
+   "people": [
+    "虹桥火车站",
+    "中山公园",
+    "世纪公园"
+   ],
+   "mode": "driving",
+   "status": "empty",
+   "km2": 0,
+   "each": [
+    380,
+    123,
+    321
+   ]
+  }
+ ],
+ "transitArea": {
+  "徐家汇": 218,
+  "陆家嘴": 193,
+  "五角场": 143,
+  "莘庄": 151,
+  "人民广场": 230,
+  "张江": 109,
+  "静安寺": 211,
+  "虹桥火车站": 145,
+  "中山公园": 194,
+  "世纪公园": 192,
+  "七宝": 113,
+  "大宁": 159,
+  "漕河泾": 149,
+  "闵行交大": 33,
+  "共康路": 120,
+  "松江大学城": 119,
+  "新天地": 220,
+  "外滩": 68,
+  "金桥": 149,
+  "顾村": 127,
+  "长风公园": 142
+ }
+}

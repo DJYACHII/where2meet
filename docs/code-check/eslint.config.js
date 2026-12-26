@@ -1,0 +1,3 @@
+import js from '@eslint/js'; import ts from 'typescript-eslint'; import security from 'eslint-plugin-security'; import nounsanitized from 'eslint-plugin-no-unsanitized'; import globals from 'globals';
+export default ts.config(js.configs.recommended, ...ts.configs.recommended, security.configs.recommended, nounsanitized.configs.recommended,
+  { files: ['**/public/*.js'], languageOptions: { globals: { ...globals.browser, AMap: 'readonly' } } }, { files: ['**/*.ts'], languageOptions: { globals: globals.node } }, { rules: { '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true, varsIgnorePattern: '^_', argsIgnorePattern: '^_' }] } }, { ignores: ['**/public/qrcode.js'] });
